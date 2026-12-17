@@ -22,7 +22,7 @@ Desenele se fac în **AutoCAD 2027 Education** (Windows), generate integral din 
 ## Cum se lucrează (obligatoriu)
 
 1. **Nu edita direct DWG-urile.** Sursa de adevăr sunt scripturile din `Scripturi AutoLISP/`. Modifici `.lsp`-ul, apoi regenerezi desenul.
-2. Skill-ul este în `%USERPROFILE%\.claude\skills\autocad-desen-tehnic\`. Citește `SKILL.md` înainte de lucru, pentru API-ul `dt:` / `dte:` / `dtc:`, capcanele AutoLISP și regulile de securitate.
+2. Skill-ul este versionat în acest repo, în `skill/autocad-desen-tehnic/`. Copia instalată, pe care o folosește Claude Code, este în `%USERPROFILE%\.claude\skills\autocad-desen-tehnic\`. Dacă lipsește, instaleaz-o cu `Copy-Item -Recurse .\skill\autocad-desen-tehnic "$env:USERPROFILE\.claude\skills\"`. **Când modifici skill-ul, actualizează ambele copii**, ca repo-ul să rămână sursa completă. Citește `SKILL.md` înainte de lucru, pentru API-ul `dt:` / `dte:` / `dtc:`, capcanele AutoLISP și regulile de securitate.
    - biblioteci: `lisp\dt-lib.lsp`, `dt-electric.lsp`, `dt-cctv.lsp`
    - rulare: `scripts\ruleaza.ps1`
    - normele: `references\norme.md`

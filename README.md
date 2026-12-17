@@ -16,6 +16,7 @@ Proiect CCTV Locuinta P/
 │   └── *.bak                         ← copii de siguranță AutoCAD
 ├── PDF/                              ← câte un PDF pe planșă
 ├── Scripturi AutoLISP/               ← scripturile care generează desenele
+├── skill/autocad-desen-tehnic/       ← skill-ul Claude Code (bibliotecile AutoLISP + scriptul de rulare)
 └── README.md
 ```
 
@@ -75,6 +76,27 @@ Normele folosite: SR EN ISO 128, 129, 3098, 5455, 5457, 7200; I7-2011; SR HD 603
 12. **Mutarea în `E:\Projects\proiecte autocad`.** DWG, PDF și scripturi. Modificările nesalvate din `Plan_Casa` au fost păstrate.
 13. **Pagini albe și layouturi nefolosite.** Au fost șterse layouturile goale `Layout1` / `Layout2` din toate desenele. Pentru `Plan_Casa` am creat planșa reală A01 (A3, 1:100). De acum skill-ul șterge automat layouturile goale și lucrează și cu desene făcute în metri.
 14. **Folder separat pentru proiect.** Totul a fost mutat în `Proiect CCTV Locuinta P`, cu subfolderele DWG, PDF și Scripturi AutoLISP. Copia duplicat `Plan_Casa_original.dwg`, identică cu `Plan_Casa.dwg`, a fost ștearsă.
+
+## Skill-ul `autocad-desen-tehnic`
+
+Folderul `skill/autocad-desen-tehnic/` conține skill-ul Claude Code cu care au fost generate desenele:
+
+| Cale | Conținut |
+|---|---|
+| `SKILL.md` | instrucțiunile skill-ului și API-ul funcțiilor |
+| `lisp/` | bibliotecile AutoLISP: `dt-lib` (bază), `dt-electric`, `dt-cctv` |
+| `scripts/ruleaza.ps1` | scriptul care trimite desenul în AutoCAD, salvează și exportă PDF-urile |
+| `references/norme.md` | normele aplicate |
+| `exemple/` | exemple, inclusiv acest proiect |
+
+Pe un calculator nou, ca Claude Code să găsească skill-ul, copiază-l în folderul de skill-uri al utilizatorului:
+
+```powershell
+Copy-Item -Recurse ".\skillutocad-desen-tehnic" "$env:USERPROFILE\.claude\skills"
+```
+
+Scriptul de rulare își caută bibliotecile lângă el, deci poate fi folosit și direct din repo, fără instalare:
+`.\skillutocad-desen-tehnic\scriptsuleaza.ps1`.
 
 ## Regenerarea desenelor
 

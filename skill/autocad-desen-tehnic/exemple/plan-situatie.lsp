@@ -1,0 +1,27 @@
+;;; Exemplu: plan de situatie (casa + curti + terasa), A3, 1:200
+;;; Coordonate in mm. Dimensiuni ESTIMATE din schita - de inlocuit cu cele reale.
+(defun desen ()
+  (dt:setup 200)
+  (dt:mod 'situatie)
+  ;; curti si terasa (amenajari)
+  (dt:zona '((0 10700) (4300 10700) (4300 19400) (0 19400)) "Curte lat. st.")
+  (dt:zona '((4300 17100) (18700 17100) (18700 19400) (4300 19400)) "Curte spate")
+  (dt:zona '((18700 10700) (20800 10700) (20800 19400) (18700 19400)) nil)
+  (dt:text '(19750 15050) 2.5 "Curte lat. dr." "S-TEXT" 'centru 90)
+  (dt:zona '((0 7000) (11900 7000) (11900 10700) (0 10700)) "Terasa")
+  (dt:zona '((11900 0) (18700 0) (18700 10700) (11900 10700)) "Curte fata")
+  ;; constructia
+  (dt:constructie '((4300 10700) (18700 10700) (18700 17100) (4300 17100)) "C1 - LOCUINTA P")
+  ;; limita incintei
+  (dt:lot '((0 0) (20800 0) (20800 19400) (0 19400)))
+  ;; cote: retrageri si gabarite (in m)
+  (dt:cote-ext '((0 19400) (4300 19400) (18700 19400) (20800 19400)) (dt:h 10))
+  (dt:cote-ext '((0 0) (0 7000) (0 10700) (0 19400)) (dt:h 10))
+  (dt:cote-lant '((11900 0) (18700 0)) (dt:h -10))
+  (dt:cote-lant '((20800 10700) (20800 17100) (20800 19400)) (dt:h -10))
+  (dt:nord '(26000 18000))
+  (dt:cota-nivel-plan '(7300 11900) 0.0)
+  (dt:plansa "PLAN SITUATIE" "A3" 200 '(-6000 -5000) '(29000 25000)
+    '(("beneficiar" . "-") ("proiect" . "Locuinta P")
+      ("titlu" . "PLAN DE SITUATIE") ("faza" . "SF") ("data" . "12.2026")
+      ("plansa" . "A01") ("intocmit" . "Claude") ("verificat" . "-"))))
