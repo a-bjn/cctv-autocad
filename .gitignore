@@ -1,0 +1,3 @@
+# fisiere de blocare AutoCAD (exista doar cat desenul e deschis)
+*.dwl
+*.dwl2

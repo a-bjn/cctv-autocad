@@ -1,0 +1,11 @@
+;;; Plansa pentru desenul existent Plan_Casa (desenat in METRI): A3, 1:100
+(defun desen (/ ins lts)
+  (setq ins (getvar "INSUNITS") lts (getvar "LTSCALE"))
+  (dt:setup 100)
+  (setvar "INSUNITS" ins)
+  (setvar "LTSCALE" lts)
+  (setq dt:*mm-unitate* 1000.0)
+  (dt:plansa "A01 PLAN CASA SI CURTI" "A3" 100 '(-1.0 -1.0) '(21.8 20.4)
+    '(("beneficiar" . "-") ("proiect" . "Locuinta P - supraveghere video si alimentare")
+      ("titlu" . "PLAN CASA SI CURTI (dimensiuni estimate)") ("faza" . "PT") ("data" . "12.2026")
+      ("plansa" . "A01") ("intocmit" . "Claude") ("verificat" . "-"))))
