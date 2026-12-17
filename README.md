@@ -4,6 +4,8 @@ Proiectul sistemului de supraveghere video (CCTV) și al instalației electrice 
 
 > **Atenție:** dimensiunile, pozițiile și puterile echipamentelor sunt **estimate**. Schița inițială nu avea cote, iar echipamentele sunt valori uzuale de catalog. Ipotezele sunt trecute pe planșa G01. Proiectul trebuie verificat și semnat de un proiectant atestat ANRE, iar execuția trebuie făcută de un electrician autorizat.
 
+> **Prezentare:** scenariul unei prezentări de 5–10 minute despre cum a fost folosit AI-ul în acest proiect se află în [`PREZENTARE.md`](PREZENTARE.md).
+
 ## Structura folderului
 
 ```
@@ -17,7 +19,9 @@ Proiect CCTV Locuinta P/
 ├── PDF/                              ← câte un PDF pe planșă
 ├── Scripturi AutoLISP/               ← scripturile care generează desenele
 ├── skill/autocad-desen-tehnic/       ← skill-ul Claude Code (bibliotecile AutoLISP + scriptul de rulare)
-└── README.md
+├── README.md
+├── CLAUDE.md                         ← context pentru o sesiune Claude viitoare
+└── PREZENTARE.md                     ← scenariul prezentării despre folosirea AI-ului
 ```
 
 ## Planșele proiectului final
@@ -96,7 +100,8 @@ Copy-Item -Recurse ".\skillutocad-desen-tehnic" "$env:USERPROFILE\.claude\skill
 ```
 
 Scriptul de rulare își caută bibliotecile lângă el, deci poate fi folosit și direct din repo, fără instalare:
-`.\skillutocad-desen-tehnic\scriptsuleaza.ps1`.
+`.\skillutocad-desen-tehnic\scripts
+uleaza.ps1`.
 
 ## Regenerarea desenelor
 
